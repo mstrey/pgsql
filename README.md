@@ -14,7 +14,7 @@ O projeto foi pensado para rodar em um RaspberryPi e portanto a persistência de
 3. Ponto de Montagem: Um disco externo montado em /mnt/storage.
    
 4. Preparação do Host   
-O PostgreSQL em imagens Alpine roda sob o UID 999. Para evitar erros de permissão (Permission denied) ao inicializar o banco de dados no volume mapeado (bind), o diretório físico precisa ser criado e ter sua propriedade ajustada no host antes de subir o container.
+O PostgreSQL em imagens Alpine roda sob o UID 70. Para evitar erros de permissão (Permission denied) ao inicializar o banco de dados no volume mapeado (bind), o diretório físico precisa ser criado e ter sua propriedade ajustada no host antes de subir o container.
 
 Execute os comandos abaixo no servidor:
 ```Bash
@@ -22,7 +22,13 @@ Execute os comandos abaixo no servidor:
 sudo mkdir -p /mnt/storage/postgres_data
 
 # Transfere a propriedade do diretório para o UID do PostgreSQL
-sudo chown -R 999:999 /mnt/storage/postgres_data
+sudo chown -R 70:70 /mnt/storage/postgres_data
+```
+
+O LibreDB Studio também guarda seus dados (conexões e queries salvas) no HD externo e roda sob o UID 1001:
+```Bash
+sudo mkdir -p /mnt/storage/libredb_data
+sudo chown -R 1001:1001 /mnt/storage/libredb_data
 ```
 
 5. Configuração e Execução   

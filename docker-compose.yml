@@ -12,7 +12,11 @@ volumes:
       o: bind
       device: /mnt/storage/postgres_data
   libredb_data:
-    name: libredb_data
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: /mnt/storage/libredb_data
 
 services:
   postgres:
