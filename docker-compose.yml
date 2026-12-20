@@ -48,6 +48,10 @@ services:
       - REQUIRE_AUTH=true 
       - ADMIN_EMAIL=${ADMIN_EMAIL}
       - ADMIN_PASSWORD=${ADMIN_PASSWORD}
+      # Guarda conexões e queries salvas no servidor (em vez do localStorage do navegador)
+      - STORAGE_PROVIDER=sqlite
+      - STORAGE_SQLITE_PATH=/app/data/libredb-storage.db
+      - STORAGE_ENCRYPTION_REQUIRE_V2=true
     volumes:
       - libredb_data:/app/data
     deploy:
